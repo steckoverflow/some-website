@@ -1,0 +1,13 @@
+[project]
+name = "some-website-backend"
+version = "0.1.0"
+description = "FastAPI backend for the demo message board"
+requires-python = ">=3.13"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "google-cloud-firestore>=2.19,<3",
+  "uvicorn[standard]>=0.34,<1",
+]
+
+[tool.uv]
+package = false
