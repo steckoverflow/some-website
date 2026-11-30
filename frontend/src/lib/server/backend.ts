@@ -15,9 +15,7 @@ export async function backendFetch(path: string, init: RequestInit = {}): Promis
   if (backendUrl.startsWith('https://')) {
     const client = await auth.getIdTokenClient(backendUrl);
     const identityHeaders = await client.getRequestHeaders(url);
-    for (const [name, value] of Object.entries(identityHeaders)) {
-      if (value) headers.set(name, value);
-    }
+    identityHeaders.forEach((value, name) => headers.set(name, value));
   }
 
   return fetch(url, { ...init, headers });
