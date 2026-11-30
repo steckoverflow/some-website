@@ -84,11 +84,14 @@ terraform apply \
   -var="image_tag=bootstrap" \
   -target='google_project_service.required' \
   -target='google_artifact_registry_repository.images' \
-  -target='google_secret_manager_secret.basic_auth'
+  -target='google_secret_manager_secret.basic_auth' \
+  -target='google_firestore_database.messages'
 cd ..
 ```
 
-The targets enable the APIs and create only prerequisites. The full workflow creates the Firestore database and Cloud Run services later.
+The targets enable the APIs and create the stateful prerequisites. The full workflow creates the Cloud Run services and TTL policy later. Creating the Firestore database during bootstrap ensures its state is recorded before the first deployment.
+
+If an earlier deployment already created the `messages` database but failed before recording it in state, the workflow will import that exact database automatically before planning. It never adopts the `(default)` database.
 
 ## Set the Basic Auth secret
 

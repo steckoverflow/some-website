@@ -79,6 +79,21 @@ jobs:
           docker push "$IMAGE_PREFIX/frontend:$GITHUB_SHA"
           docker push "$IMAGE_PREFIX/backend:$GITHUB_SHA"
 
+      - name: Reconcile Firestore database state
+        working-directory: infra
+        run: |
+          if terraform state show google_firestore_database.messages >/dev/null 2>&1; then
+            exit 0
+          fi
+          if gcloud firestore databases describe --database=messages --project="$GCP_PROJECT_ID" >/dev/null 2>&1; then
+            terraform import \
+              -var="project_id=$GCP_PROJECT_ID" \
+              -var="region=$GCP_REGION" \
+              -var="image_tag=$GITHUB_SHA" \
+              google_firestore_database.messages \
+              "projects/$GCP_PROJECT_ID/databases/messages"
+          fi
+
       - name: Plan deployment
         working-directory: infra
         run: terraform plan -out=tfplan -var="project_id=$GCP_PROJECT_ID" -var="region=$GCP_REGION" -var="image_tag=$GITHUB_SHA"
