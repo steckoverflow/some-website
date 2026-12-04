@@ -60,7 +60,7 @@
     margin: 0;
     color: #18221d;
     background: #eef2e9;
-    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-family: "Avenir Next", Avenir, "Century Gothic", Futura, sans-serif;
   }
   main { width: min(720px, calc(100% - 2rem)); margin: 4rem auto; }
   header { margin-bottom: 2rem; }
